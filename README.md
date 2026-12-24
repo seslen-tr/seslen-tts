@@ -110,7 +110,8 @@ s.tum(metin, ses="zeynep", ton="neseli", yogunluk=0.6)   # duygu şiddeti (0-1, 
 - `ton`: `"otomatik"` ya da `notr`, `neseli`, `heyecan`, `uyari`, `merak`, `ozur`, `uzgun`, `kizgin`, `fisilti`
   (`seslen_tts.TONLAR`). Bir sesin tonları: `s.tonlar("zeynep")`; sesler ve açıklamaları: `s.sesler`; modeli açmadan: `seslen_tts.ses_listesi()`.
 - `uslup`: `"otomatik"` ya da `haber`, `bilgi`, `talimat`, `deneme`, `anlati`, `masal`, `sohbet`. Üslup hızı,
-  ezgi genişliğini ve duraklamaları belirler; `hiz` verilirse üslubun hızını ezer.
+  ezgi genişliğini ve duraklamaları belirler; `hiz` verilirse üslubun hızını ezer (1.0 olağan hız). 0.3.17'den beri olağan konuşma biraz daha hızlıdır
+  (kayıtlar ~%8 kısalır); eskisi için `s.temel_hiz = 1.0`.
 - turkce-duygu kurulu değilse her cümle nötr, turkce-uslup kurulu değilse üslup düz okunur.
 - `wav_yaz(yol, dalga)` 16 bit tek kanal 24 kHz WAV yazar (standart `wave` modülüyle; ses tepesi 0,9'a ölçeklenir).
 

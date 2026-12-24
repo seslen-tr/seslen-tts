@@ -133,6 +133,21 @@ def test_hiz_dengesi_ve_belge():
     assert parcalar and all(p.ton not in ("kizgin", "heyecan", "uzgun", "fisilti") for p in parcalar)
 
 
+@pytest.mark.skipif(not os.environ.get("SESLEN_TTS_MODEL"), reason="model yok (SESLEN_TTS_MODEL)")
+def test_temel_hiz():
+    from seslen_tts import Seslen
+    s = Seslen(denetim=False)
+    metin = "Toplantı yarın sabah erken saatte başlayacak."
+
+    def sure(**k):
+        return len(next(s.seslendir(metin, ses="serdar", ton="notr", uslup="sohbet", **k)).ses)
+    yeni, acik = sure(), sure(hiz=1.0)
+    s.temel_hiz = 1.0
+    eski = sure()
+    assert 1.08 < eski / yeni < 1.22                      # olağan hız 0.3.16'dakinin ~1,15 katı
+    assert acik < eski                                    # hiz=1.0 da olağan hızdır, eski hız değil
+
+
 def test_yeniden_ornekle():
     from seslen_tts.denetim import yeniden_ornekle
     t = np.arange(24000) / 24000

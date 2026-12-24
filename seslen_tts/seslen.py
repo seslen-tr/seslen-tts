@@ -42,6 +42,10 @@ BELGE_KISA = 4                  # belgede bundan az sözcüklü cümle (başlık
 # iki cümlelik paragrafta aralığın yarısı; tek cümlelik paragrafa (başlık, madde) dokunulmaz. Alt sınır 0: perde
 # bugünkünden aşağı inmez (−1,0'a inen biçimde iki makalede takılan 4 → 7 cümle oldu; 0'da 4, ezgisiz hâlle aynı).
 PARAGRAF_UST, PARAGRAF_ALT = 1.5, 0.0
+# TEMEL HIZ (25.12.2026): model, öğrendiği öğretmen kayıtlarından ~%20 yavaş okuyor (aynı 10 cümle, Serdar nötr: 43,8 / 36,1
+# sn). Üslubun ya da çağıranın hızı bununla çarpılır: hiz=1.0 olağan hızdır. Duraklamalar aynı kaldığı için kayıt ~%8
+# kısalır (4 ses × 14 cümle; harf hatası aynı düzeyde). Seslen.temel_hiz = 1.0 eski hızı verir.
+TEMEL_HIZ = 1.15
 #: Sesin doğal hızını ölçen orta uzunlukta, düz cümleler (bkz. Seslen.dogal_hiz).
 AYAR_CUMLELERI = (
     "Bugün hava oldukça güzel ve güneşli görünüyor.",
@@ -153,6 +157,7 @@ class Seslen:
         self.model = SesModeli(klasor, is_parcacigi)
         self._duygu: dict = {}
         self._hiz: dict = {}
+        self.temel_hiz = TEMEL_HIZ
         self._oz = None
         if denetim is not False:
             k = denetim_klasoru(self.model.klasor, indir=bool(denetim))
@@ -222,6 +227,7 @@ class Seslen:
         bolumler = _bolumler(metin)
         cumleler = [c for c, _ in bolumler]
         uslup_ad, ok = self._okuma(" ".join(cumleler), uslup, hiz)
+        ok["hiz"] *= self.temel_hiz
         belge = uslup_ad in BELGE_USLUPLARI and ton == "otomatik"
         secim = self._tonlar(ses, cumleler) if ton == "otomatik" else [(ton, 1.0)] * len(cumleler)
         if belge:                     # kısa cümle (başlık, madde) belgede hep nötr: "İki set." neşeli okunuyordu

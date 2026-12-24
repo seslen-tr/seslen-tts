@@ -1,5 +1,15 @@
 # Değişiklikler
 
+## 0.3.17 — olağan hız ve yeni kurulum düzeltmesi
+
+- Olağan konuşma daha hızlı (`TEMEL_HIZ = 1.15`): model, öğrendiği öğretmen kayıtlarından yaklaşık %20 yavaş okuyordu
+  (aynı 10 cümle 43,8 sn, öğretmende 36,1 sn). Duraklamalar değişmediği için kayıtlar yaklaşık %8 kısalır (4 ses × 14
+  cümle: 217,6 → 199,7 sn); konuşma tanımayla ölçülen harf hatası aynı düzeyde kaldı. Üslubun ve `hiz`'in değeri bununla
+  çarpılır; `hiz=1.0` olağan hızdır. Eski hız için `s.temel_hiz = 1.0`.
+- `[duygu]`, `[uslup]`, `[hepsi]` kurulumlarında `tokenizers<1`: tokenizers 1.0 `enable_truncation`'ı kaldırdığı için
+  yeni kurulumda duygu çözümleyici `AttributeError` veriyordu.
+- turkce-normalize ≥ 0.1.16: numara, yüzde, ölçekli tutar, son kullanma tarihi ve kısaltma okunuşları.
+
 ## 0.3.16 — ondalık, saat aralığı, kod, T.C.
 
 - Taban: turkce-normalize 0.1.11. COSMOS Speech Benchmark yöntemiyle (Whisper large-v3 hakem) ölçümde çıkan okuma

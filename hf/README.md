@@ -18,9 +18,9 @@ from seslen_tts import Seslen, wav_yaz
 wav_yaz("merhaba.wav", Seslen().tum("Merhaba! Yarın bize gelecek misiniz?", ses="zeynep"))
 ```
 
-Ağırlıklar 0.3.0'dan beri aynı; 0.3.1–0.3.16 paket kodunda (metin hazırlama, ezgi, duraklama, özdenetim):
+Ağırlıklar 0.3.0'dan beri aynı; 0.3.1–0.3.17 paket kodunda (metin hazırlama, ezgi, hız, duraklama, özdenetim):
 [CHANGELOG](https://github.com/seslen-tr/seslen-tts/blob/main/CHANGELOG.md). Güncel okunuş için
-`pip install -U seslen-tts` (≥ 0.3.16; turkce-normalize ≥ 0.1.11 ve turkce-vurgu ≥ 0.1.9 kendiliğinden gelir).
+`pip install -U seslen-tts` (≥ 0.3.17; turkce-normalize ≥ 0.1.16 ve turkce-vurgu ≥ 0.1.9 kendiliğinden gelir).
 
 ## Dinleyin
 
@@ -193,6 +193,7 @@ tariften yeni ses (öğretmen modelle). OpenAI ses ucu biçiminde HTTP arayüzü
   Apache-2.0; StyleTTS2 MIT. Paket kodu: MIT. Telaffuz için yardımcı veri: YODAS2 Türkçe kesitleri (Creative
   Commons lisanslı YouTube videoları, CC BY 3.0; Li vd. 2023, "YODAS: YouTube-Oriented Dataset for Audio and
   Speech"). Seslerin hiçbiri bu konuşmacılardan değildir; hepsi öğretmenin tarif tasarımıdır.
+- **Ürettiğiniz kayıtlar:** Kendi metninizden ürettiğiniz ses kayıtlarında CC BY-SA 4.0 şart koşulmaz; ticari ürünlerde ve uygulamalarda kullanabilirsiniz. Aşağıdaki kullanım koşulları kayıtlar için de geçerlidir. Kaynak göstermek zorunlu değildir, ama memnun oluruz.
 - **Kullanım koşulları:**
   - Üretilen sesin yapay zekâ sesi olduğu dinleyiciye belirtilmelidir.
   - Gerçek bir kişiyi taklit etmek, dolandırıcılık ve dezenformasyon için kullanmak yasaktır.
