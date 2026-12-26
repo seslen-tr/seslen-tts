@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 0.3.18 — turkce-normalize tabanı 0.1.17
+
+- turkce-normalize ≥ 0.1.17: `dogrula()` açık bir sıra sayısının sıra ekiyle söylendiğini de denetler ("3. taksit" için "üç
+  taksit" tutmaz). Seslendirme aynı: metin aynı okunur, sesler değişmedi.
+
 ## 0.3.17 — olağan hız ve yeni kurulum düzeltmesi
 
 - Olağan konuşma daha hızlı (`TEMEL_HIZ = 1.15`): model, öğrendiği öğretmen kayıtlarından yaklaşık %20 yavaş okuyordu

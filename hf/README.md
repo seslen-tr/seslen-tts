@@ -18,9 +18,9 @@ from seslen_tts import Seslen, wav_yaz
 wav_yaz("merhaba.wav", Seslen().tum("Merhaba! Yarın bize gelecek misiniz?", ses="zeynep"))
 ```
 
-Ağırlıklar 0.3.0'dan beri aynı; 0.3.1–0.3.17 paket kodunda (metin hazırlama, ezgi, hız, duraklama, özdenetim):
+Ağırlıklar 0.3.0'dan beri aynı; 0.3.1–0.3.18 paket kodunda (metin hazırlama, ezgi, hız, duraklama, özdenetim):
 [CHANGELOG](https://github.com/seslen-tr/seslen-tts/blob/main/CHANGELOG.md). Güncel okunuş için
-`pip install -U seslen-tts` (≥ 0.3.17; turkce-normalize ≥ 0.1.16 ve turkce-vurgu ≥ 0.1.9 kendiliğinden gelir).
+`pip install -U seslen-tts` (≥ 0.3.18; turkce-normalize ≥ 0.1.17 ve turkce-vurgu ≥ 0.1.9 kendiliğinden gelir).
 
 ## Dinleyin
 
